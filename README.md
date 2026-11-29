@@ -28,14 +28,14 @@ Each script was run as one Google Colab cell. Every step writes checkpoints to `
 
 | Step | Script | Produces (paper numbering) | Needs |
 |---|---|---|---|
-| 1 | `code/01_prepare_data_and_feature_sets.py` | Severity mapping (Table S1), field availability classes (Table S2, Table 3), one data set per feature set (`arm_S`, `arm_B`, `arm_L`) | `Accidents.txt` |
-| 2 | `code/02_sensitivity.py` | Balanced weights, 1000-term vocabulary, prior-year threshold, one-hot logistic regression (Table 6) | 1 |
-| 3 | `code/03_vocabulary_check.py` | *Optional.* Check of the past-only vocabulary; used by step 4 as a cache if present | 1 |
-| 4 | `code/04_main_analysis.py` | Completed-report, assessment and outcome-informed runs 2006–2023; four learners (Table 5); sensitivity analyses (Table 6); field-by-field attribution (Table 9); categorical encoding (Table S4); narrative contribution (Section 2.2); amputation analysis (Section 3.4); rolling windows and drift detectors (Section 3.6) | 1, 2 |
-| 5 | `code/05_additional_analyses.py` | 1000-term model with prior-year threshold and notification-set threshold results (Table 6); P(severe \| value) scan (Section 3.4) | 2, 4 |
-| 6 | `code/06_revision_analyses.py` | Notification set 2006–2023 (Tables 4 and 8); four learners on the notification set (Table 5); hyperparameter sensitivity (Table S5); label maturation (Table 10); vocabulary audit (Table S6, File S1); event-only models (Table 6); excluded records (Table S1); alert budgets (Table 7); alerts per mine (Table S8); PR curves, calibration and decision curves (Table S7). Prints the JSON block used for the figures | 2, 4, 5 |
-| 7 | `code/07_versions_and_field_types.py` | Software versions, field encodings and detector defaults (Table S3) | 1 |
-| 8 | `code/08_make_figures.py` | Figures 2–5 | `results/` |
+| 1 | `01_prepare_data_and_feature_sets.py` | Severity mapping (Table S1), field availability classes (Table S2, Table 3), one data set per feature set (`arm_S`, `arm_B`, `arm_L`) | `Accidents.txt` |
+| 2 | `02_sensitivity.py` | Balanced weights, 1000-term vocabulary, prior-year threshold, one-hot logistic regression (Table 6) | 1 |
+| 3 | `03_vocabulary_check.py` | *Optional.* Check of the past-only vocabulary; used by step 4 as a cache if present | 1 |
+| 4 | `04_main_analysis.py` | Completed-report, assessment and outcome-informed runs 2006–2023; four learners (Table 5); sensitivity analyses (Table 6); field-by-field attribution (Table 9); categorical encoding (Table S4); narrative contribution (Section 2.2); amputation analysis (Section 3.4); rolling windows and drift detectors (Section 3.6) | 1, 2 |
+| 5 | `05_additional_analyses.py` | 1000-term model with prior-year threshold and notification-set threshold results (Table 6); P(severe \| value) scan (Section 3.4) | 2, 4 |
+| 6 | `06_revision_analyses.py` | Notification set 2006–2023 (Tables 4 and 8); four learners on the notification set (Table 5); hyperparameter sensitivity (Table S5); label maturation (Table 10); vocabulary audit (Table S6, File S1); event-only models (Table 6); excluded records (Table S1); alert budgets (Table 7); alerts per mine (Table S8); PR curves, calibration and decision curves (Table S7). Prints the JSON block used for the figures | 2, 4, 5 |
+| 7 | `07_versions_and_field_types.py` | Software versions, field encodings and detector defaults (Table S3) | 1 |
+| 8 | `08_make_figures.py` | Figures 2–5 | `step06_summary.json`, `table9_field_attribution.csv` |
 
 Step 4 takes about 4–6 h and step 6 about 3.5 h on a standard Colab runtime.
 
@@ -43,16 +43,19 @@ Figure 1 is a schematic of the reporting lifecycle under 30 CFR Part 50 and is n
 
 ## Contents
 
+All files are at the top level of the repository:
+
 ```
-code/       analysis scripts (steps 1-8)
-data/       File_S1_vocabulary_1000_terms.csv  (File S1 of the paper)
-results/    step06_summary.json                JSON block printed by step 6 (input of step 8)
-            table9_field_attribution.csv       Table 9 values printed by step 4 (input of step 8)
-            logs/                              full console output of steps 1-7 from the reported runs
-figures/    Figures 2-5 as produced by step 8 (PDF and PNG)
+01_ ... 08_*.py                      analysis scripts (steps 1-8)
+0X_*_output.txt                      full console output of steps 1-7 from the reported runs
+File_S1_vocabulary_1000_terms.csv    File S1 of the paper
+step06_summary.json                  JSON block printed by step 6 (input of step 8)
+table9_field_attribution.csv         Table 9 values printed by step 4 (input of step 8)
 ```
 
-`data/File_S1_vocabulary_1000_terms.csv` columns: `term`; `screen` (kept, or removed by the outcome-vocabulary screen); `lexicon_group`; `selected_2018` … `selected_2023` (1 if the term is in the vocabulary of that evaluation year or, for removed terms, was a candidate removed in that year); `df_2023` (document frequency in the training records for 2023; empty if the term is not selected for 2023).
+Step 8 writes Figures 2-5 (PDF and PNG) to a `figures/` folder.
+
+`File_S1_vocabulary_1000_terms.csv` columns: `term`; `screen` (kept, or removed by the outcome-vocabulary screen); `lexicon_group`; `selected_2018` … `selected_2023` (1 if the term is in the vocabulary of that evaluation year or, for removed terms, was a candidate removed in that year); `df_2023` (document frequency in the training records for 2023; empty if the term is not selected for 2023).
 
 ## Notes
 

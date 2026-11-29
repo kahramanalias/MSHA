@@ -4,11 +4,11 @@
 # Author: Abdulgani Kahraman, Balikesir University
 #
 # Step 8. Draws Figures 2-5 of the paper from the results of the earlier steps:
-#   results/step06_summary.json        JSON block printed at the end of step 6
+#   step06_summary.json        JSON block printed at the end of step 6
 #                                       (between ###JSON_BEGIN### and ###JSON_END###)
-#   results/table9_field_attribution.csv  Table 9 values printed by step 4
+#   table9_field_attribution.csv  Table 9 values printed by step 4
 # Figure 1 is a schematic of the reporting lifecycle and is not drawn from data.
-# Usage: python code/08_make_figures.py   (writes PDF and PNG files to figures/)
+# Usage: python 08_make_figures.py   (writes PDF and PNG files to figures/)
 # =============================================================================
 import csv, json, os
 from decimal import Decimal, ROUND_HALF_DOWN
@@ -18,8 +18,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-RES, FIG = os.path.join(ROOT, "results"), os.path.join(ROOT, "figures")
+# Inputs are read from the repository folder (all files are at the top level).
+RES = HERE if os.path.exists(os.path.join(HERE, "step06_summary.json")) else os.path.join(os.path.dirname(HERE), "results")
+FIG = os.path.join(HERE, "figures")
 os.makedirs(FIG, exist_ok=True)
 J = json.load(open(os.path.join(RES, "step06_summary.json"), encoding="utf-8"))
 
