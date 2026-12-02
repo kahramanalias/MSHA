@@ -63,6 +63,12 @@ Step 8 writes Figures 2-5 (PDF and PNG) to a `figures/` folder.
 - Comments and console messages are partly in Turkish. The scripts are the code of the reported runs. The only change is the local data-path line marked `[repo]` in step 1.
 - The scripts were developed with the help of Claude (Anthropic), as stated in the paper.
 
+## Notes added after publication
+
+**Data version.** The analysis used the MSHA `Accidents.txt` file accessed on 20 April 2026. MSHA updates this file regularly and may revise earlier records, including the degree of injury. A file downloaded later may therefore give slightly different counts and results. The record counts of the snapshot used are given in Table S1.
+
+**Outcome screen of the 1000-term vocabulary.** The 1000-term narrative vocabulary used in the sensitivity analyses (steps 2, 5 and 6) was screened with a shorter list of outcome terms (`OUTCOME_STEMS_V19`) than the 100-term vocabulary of the main analysis (`OUTCOME_STEMS`). As a result, a few outcome-related terms remain in it, for example `restricted`, `restrictions` and `transported` (see `File_S1_vocabulary_1000_terms.csv`). The 1000-term results (Tables 6 and 7, Figure 3) may therefore be somewhat optimistic. This does not affect the notification set, which uses no narrative, or the 100-term analyses.
+
 ## License
 
 Code: MIT License (see `LICENSE`). The MSHA data are public records of the U.S. Department of Labor.
