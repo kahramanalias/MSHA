@@ -69,6 +69,10 @@ Step 8 writes Figures 2-5 (PDF and PNG) to a `figures/` folder.
 
 **Outcome screen of the 1000-term vocabulary.** The 1000-term narrative vocabulary used in the sensitivity analyses (steps 2, 5 and 6) was screened with a shorter list of outcome terms (`OUTCOME_STEMS_V19`) than the 100-term vocabulary of the main analysis (`OUTCOME_STEMS`). As a result, a few outcome-related terms remain in it, for example `restricted`, `restrictions` and `transported` (see `File_S1_vocabulary_1000_terms.csv`). The 1000-term results (Tables 6 and 7, Figure 3) may therefore be somewhat optimistic. This does not affect the notification set, which uses no narrative, or the 100-term analyses.
 
+**Scope of the 1000-term note.** The note above also applies to the best severe-class F1 of 0.350 given in the abstract and the conclusions, and to the event-only models in Table 6. The keyword lexicon placed `restricted`, `on restricted`, `transported` and `returned to` in the event-and-circumstance group, so the event-only 1000-term results may also be optimistic. The 100-term analyses were screened with the full list and are not affected.
+
+**Fields of the notification set.** The 28 notification fields include ACCIDENT_TYPE, CLASSIFICATION, INJURY_SOURCE and ACTIVITY, each with its coded form. MSHA assigns these codes from the completed Form 7000-1, and the classification is coded partly from the narrative. They therefore describe the event, and not only the site, equipment, task and worker, as Section 2.2 states. If they are not known at first notification, the notification-set results are optimistic, which is the direction stated in the Limitations. The main conclusion does not change.
+
 ## License
 
 Code: MIT License (see `LICENSE`). The MSHA data are public records of the U.S. Department of Labor.
